@@ -1,0 +1,17 @@
+name: Docker Image CI
+
+on:
+  [workflow_dispatch]
+jobs:
+  publish_image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build image
+        run: docker build . --file Dockerfile --tag swiax/swia_vtb:main
+      - name: push image to docker hub
+        run:
+          docker login --username swiax --password ${{ secrets.DOCKER_HUB_TOKEN }}
+      - name: push image to docker
+        run:
+          docker push swiax/swia_vtb:main
